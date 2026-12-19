@@ -15,6 +15,6 @@ displayURL="https://modrinth.com/mod/status-player"
 [[dependencies.statusmod]]
 modId="minecraft"
 mandatory=true
-versionRange="[26.1,26.4)"
+versionRange="[26.1,26.5)"
 ordering="NONE"
 side="BOTH"

@@ -1,11 +1,11 @@
 # Fleet multiversion build: StatusMod Fleet (fleet config sync) for
-# fabric/forge/neoforge/quilt x 1.21.11/26.1/26.1.1/26.1.2/26.2/26.3.
+# fabric/forge/neoforge/quilt x 1.21.11/26.1/26.1.1/26.1.2/26.2/26.3/26.4.
 # 1.21.11 via root Gradle modules (Loom remap); 26.x via plain javac
 # (unobfuscated Mojang names); Forge 26.x via Loader/fleet-forge26.1
 # (ForgeGradle, one build copied to all 26.x); Quilt via repackage.
 param(
     [string[]]$Loaders = @("fabric", "forge", "neoforge", "quilt"),
-    [string[]]$McVersions = @("1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"),
+    [string[]]$McVersions = @("1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4"),
     [string]$FleetVersion = "",
     [string]$FabricApiVersion26 = "",
     [string]$LoaderVersion = "0.19.3",
@@ -24,6 +24,7 @@ $FapiMap = @{
     "26.1.2" = "0.155.3+26.1.2"
     "26.2"   = "0.161.0+26.2"
     "26.3"   = "0.162.0+26.3"
+    "26.4"   = "0.169.4+26.4"
 }
 $NeoMap = @{
     "26.1"   = "26.1.0.19-beta"
@@ -31,6 +32,7 @@ $NeoMap = @{
     "26.1.2" = "26.1.2.114"
     "26.2"   = "26.2.0.88"
     "26.3"   = "26.3.0.48-beta"
+    "26.4"   = "26.4.0.34-beta"
 }
 $QuiltLoaderVersion = "0.30.0"
 
@@ -47,7 +49,7 @@ function Invoke-DownloadWithRetry([string]$url, [string]$dst, [int]$timeoutSec =
                 if (($LASTEXITCODE -eq 0) -and (Test-FileExists $dst)) { return }
                 throw "curl exit $LASTEXITCODE"
             }
-            Invoke-WebRequest -NoProxy $url -OutFile $dst -TimeoutSec $timeoutSec
+            Invoke-WebRequest $url -OutFile $dst -TimeoutSec $timeoutSec
             if (Test-FileExists $dst) { return }
             throw "download produced no file"
         } catch {

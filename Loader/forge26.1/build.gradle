@@ -11,15 +11,20 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+// MC 26.4 needs patched staged sources (SharedSuggestionProvider removed,
+// Slot gained a Section parameter). Default stays the canonical sources.
+def compatDir = project.findProperty('compat_source_root') ? file(project.property('compat_source_root')) : null
+def src = { String p -> compatDir ? new File(compatDir, p) : file('../../' + p) }
+
 sourceSets {
     main {
         java {
-            srcDirs += file('../../common/src/main/java')
-            srcDirs += file('../../forge/src/main/java')
+            srcDirs += src('common/src/main/java')
+            srcDirs += src('forge/src/main/java')
         }
         resources {
-            srcDirs += file('../../common/src/main/resources')
-            srcDirs += file('../../forge/src/main/resources')
+            srcDirs += src('common/src/main/resources')
+            srcDirs += src('forge/src/main/resources')
         }
     }
 }

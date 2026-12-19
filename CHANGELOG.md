@@ -4,8 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## 1.4.3 - 2026-12-19
+
+Minecraft 26.4 support plus dashboard and `/bug` stability fixes.
+
 ### Added
 
+- Minecraft 26.4 support for Fabric, Forge, NeoForge and Quilt. The build adapts the shared sources to the 26.4 API (removed `SharedSuggestionProvider`, new `Slot` section parameter, Forge event buses) without changing the JARs for 26.1-26.3.
 - Dashboard circuit breaker: if five dashboard pings in a row fail (network errors or 5xx), only the dashboard sync switches off - status, commands and all local files keep working unchanged. Admins see "Dashboard aktuell nicht erreichbar" in chat and in the console, `/modinfo` shows the pause, and admins joining during the outage get a short hint. After 10 minutes the mod sends exactly one probe ping; if the dashboard still does not answer the pause grows to 20 and then 30 minutes, and the sync resumes automatically as soon as it answers again.
 
 ### Changed

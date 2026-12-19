@@ -1,5 +1,8 @@
 {
   "forge": {
+    "26.4": {
+      "forge_version": "67.0.8"
+    },
     "26.3": {
       "forge_version": "66.0.9"
     },
@@ -41,6 +44,11 @@
     "1.19": { "forge_version": "41.1.0" }
   },
   "neoforge": {
+    "26.4": {
+      "neoforge_version": "21.11.38-beta",
+      "neogradle_version": "6.0.21",
+      "runtime_neoforge_version": "26.4.0.34-beta"
+    },
     "26.3": {
       "neoforge_version": "21.11.38-beta",
       "neogradle_version": "6.0.21",
@@ -92,6 +100,12 @@
     "1.19": { "neoforge_version": "20.2.93", "neogradle_version": "6.0.21" }
   },
   "quilt": {
+    "26.4": {
+      "quilt_loader_version": "0.30.1",
+      "quilt_mappings": "1.21.11+build.2",
+      "qsl_version": "",
+      "quilt_loom_version": "1.15.1"
+    },
     "26.3": {
       "quilt_loader_version": "0.30.1",
       "quilt_mappings": "1.21.11+build.2",

@@ -22,6 +22,7 @@ $FapiMap = @{
     "26.1.2" = "0.155.3+26.1.2"
     "26.2"   = "0.161.0+26.2"
     "26.3"   = "0.162.0+26.3"
+    "26.4"   = "0.169.4+26.4"
 }
 if ([string]::IsNullOrWhiteSpace($FabricApiVersion)) {
     if (-not $FapiMap.ContainsKey($McVersion)) { throw "No FAPI mapping for MC $McVersion (pass -FabricApiVersion)" }
@@ -63,7 +64,7 @@ function Invoke-DownloadWithRetry([string]$url, [string]$dst, [int]$timeoutSec =
                 if (($LASTEXITCODE -eq 0) -and (Test-FileExists $dst)) { return }
                 throw "curl exit $LASTEXITCODE"
             }
-            Invoke-WebRequest -NoProxy $url -OutFile $dst -TimeoutSec $timeoutSec
+            Invoke-WebRequest $url -OutFile $dst -TimeoutSec $timeoutSec
             if (Test-FileExists $dst) { return }
             throw "download produced no file"
         } catch {
@@ -167,7 +168,7 @@ $mcLibDir = Join-Path $libDir "mc-$McVersion"
 New-Item -ItemType Directory -Force -Path $mcLibDir | Out-Null
 $pkgFile = Join-Path $libDir "mc-$McVersion-package.json"
 if (-not (Test-FileExists $pkgFile)) {
-    $manifest = Invoke-RestMethod -NoProxy "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json" -TimeoutSec 60
+    $manifest = Invoke-RestMethod "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json" -TimeoutSec 60
     $entry = @($manifest.versions | Where-Object { $_.id -eq $McVersion })[0]
     if (-not $entry) { throw "MC $McVersion not in Mojang manifest" }
     Invoke-DownloadWithRetry $entry.url $pkgFile 60
@@ -200,10 +201,10 @@ if ((-not (Test-FileExists $mcJar)) -or (-not (Test-MojangNamedJar $mcJar))) {
     $mcJar = Join-Path $libDir "minecraft-server-$McVersion.jar"
     if (-not (Test-Path $mcJar)) {
         Write-Host "MC jar not cached, downloading vanilla server $McVersion ..."
-        $manifest = Invoke-RestMethod -NoProxy "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json" -TimeoutSec 60
+        $manifest = Invoke-RestMethod "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json" -TimeoutSec 60
         $entry = @($manifest.versions | Where-Object { $_.id -eq $McVersion })[0]
         if (-not $entry) { throw "MC $McVersion not in Mojang manifest" }
-        $pkg = Invoke-RestMethod -NoProxy $entry.url -TimeoutSec 60
+        $pkg = Invoke-RestMethod $entry.url -TimeoutSec 60
         Invoke-DownloadWithRetry $pkg.downloads.server.url $mcJar 300
     }
     $mcJar = Resolve-BundledServerJar $mcJar $McVersion
@@ -340,9 +341,16 @@ $work = Join-Path ([System.IO.Path]::GetTempPath()) "statusmod-plain-$McVersion"
 if (Test-Path $work) { Remove-Item $work -Recurse -Force }
 $cls = Join-Path $work "classes"; New-Item -ItemType Directory -Force -Path $cls | Out-Null
 $srcList = Join-Path $work "sources.txt"
+$sourceRoot = $root
+if ([version]$McVersion -ge [version]"26.4") {
+    $sourceRoot = & (Join-Path $PSScriptRoot "compat-source.ps1") -Root $root -WorkDir $work -McVersion $McVersion
+    if ([string]::IsNullOrWhiteSpace($sourceRoot) -or -not (Test-Path -LiteralPath $sourceRoot)) {
+        throw "source compat failed for MC $McVersion"
+    }
+}
 $srcs = @()
 foreach ($s in @("common\src\main\java", "fabric\src\main\java")) {
-    $d = Join-Path $root $s
+    $d = Join-Path $sourceRoot $s
     if (Test-Path $d) { $srcs += @(Get-ChildItem $d -Recurse -File -Filter "*.java" | ForEach-Object { $_.FullName }) }
 }
 if ($srcs.Count -eq 0) { throw "No sources found" }

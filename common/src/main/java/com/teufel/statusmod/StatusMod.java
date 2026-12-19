@@ -22,9 +22,9 @@ public final class StatusMod {
     /** Anzeigename. Wird von der Anti-Rebrand-Pruefung (IdentityCheck) verifiziert. */
     public static final String DISPLAY_NAME = "Status Player";
     /** Bump on every GUI-fix round so running builds are identifiable via log + /status version. */
-    public static final String BUILD = "1.4.2";
+    public static final String BUILD = "1.4.3";
     /** Mod version for user-facing output + /bug reports. Bump together with version.txt at release prep. */
-    public static final String VERSION = "1.4.2";
+    public static final String VERSION = "1.4.3";
     /**
      * Build-Fingerprint, ausschliesslich intern: "<version>-<loader>-<mc>-<sha8>".
      * Wird beim Release-Build in die JAR-Ressource statusmod-build.txt gestempelt

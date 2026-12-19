@@ -60,12 +60,12 @@ Players can set a custom status text and color that is shown in the player list 
 
 | Loader | Minecraft versions |
 |--------|-------------------|
-| Fabric | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 |
-| Forge | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 |
-| NeoForge | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 |
-| Quilt | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 |
+| Fabric | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+| Forge | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+| NeoForge | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+| Quilt | 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
 
-That is 24 builds (4 loaders × 6 Minecraft versions).
+That is 28 builds (4 loaders × 7 Minecraft versions).
 
 ## Configuration
 

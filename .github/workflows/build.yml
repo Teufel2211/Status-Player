@@ -14,7 +14,7 @@ on:
         type: string
         default: ""
       mc_versions:
-        description: "MC versions to publish (comma-separated: 1.21.11,26.1,26.1.1,26.1.2,26.2,26.3). Empty = all"
+        description: "MC versions to publish (comma-separated: 1.21.11,26.1,26.1.1,26.1.2,26.2,26.3,26.4). Empty = all"
         type: string
         default: ""
       runtime_sp:

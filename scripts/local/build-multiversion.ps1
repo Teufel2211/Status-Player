@@ -6,7 +6,7 @@ param(
     [string]$OutputDir = "dist/multiversion",
     [string]$FabricMaxVersion = "1.21.11",
     [string]$FabricMinVersion = "1.21.11",
-    [string[]]$FabricExtraVersions = @("26.3", "26.2", "26.1", "26.1.1", "26.1.2"),
+    [string[]]$FabricExtraVersions = @("26.4", "26.3", "26.2", "26.1", "26.1.1", "26.1.2"),
     [string]$FabricJavaHome = "C:\Program Files\Java\jdk-21",
     [string]$FabricJava25Home = "C:\Program Files\Java\jdk-25.0.3",
     [string]$Fabric26ModuleRoot = "Loader/fabric26.1",
@@ -27,7 +27,7 @@ function Get-FabricApiVersionsFromMaven {
     param([string]$MavenBase = "https://maven.fabricmc.net")
     $url = "$MavenBase/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml"
     try {
-        $xmlText = (Invoke-WebRequest -NoProxy -Uri $url -UseBasicParsing -TimeoutSec 30).Content
+        $xmlText = (Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 30).Content
         if ([string]::IsNullOrWhiteSpace($xmlText)) { return @() }
         [xml]$doc = $xmlText
         $versions = @($doc.metadata.versioning.versions.version | ForEach-Object { [string]$_ })
@@ -689,13 +689,31 @@ try {
                         $expandedToml = @()
                         $result = Expand-MetadataVersion -RootDir $forge26Root -ModVersion $modVersion
                         if ($result) { $expandedToml = @($result) }
+                        $forgeProps = Join-Path $forge26Root "gradle.properties"
+                        $forgePropsBackup = Get-Content -LiteralPath $forgeProps -Raw
+                        $forgeCompatRoot = ""
+                        if ($mcPartsForForge[1] -ge 4) {
+                            $compatWork = Join-Path $outputRoot ".compat-forge-$mc"
+                            New-Item -ItemType Directory -Force -Path $compatWork | Out-Null
+                            $forgeCompatRoot = & (Join-Path $PSScriptRoot "compat-source.ps1") -Root $root -WorkDir $compatWork -McVersion $mc
+                            if ([string]::IsNullOrWhiteSpace($forgeCompatRoot) -or -not (Test-Path -LiteralPath $forgeCompatRoot)) {
+                                throw "source compat failed for Forge MC $mc"
+                            }
+                        }
                         $prevEap = $ErrorActionPreference
                         $ErrorActionPreference = "Continue"
                         try {
+                            Set-GradlePropertyValue -FilePath $forgeProps -Key "minecraft_version" -Value $mc
+                            Set-GradlePropertyValue -FilePath $forgeProps -Key "forge_minecraft_version" -Value $mc
+                            Set-GradlePropertyValue -FilePath $forgeProps -Key "forge_version" -Value (Get-CfgValue $cfg "forge_version")
                             $buildArgs = "-Pversion=$modVersion clean build writeVersion --no-daemon"
+                            if (-not [string]::IsNullOrWhiteSpace($forgeCompatRoot)) {
+                                $buildArgs = "-Pcompat_source_root=`"$forgeCompatRoot`" $buildArgs"
+                            }
                             Invoke-GradleBuild -GradleExecutable $gradlew -ProjectDir $forge26Root -JavaHome $javaToUse -Arguments $buildArgs -LogFile $logFile
                         } finally {
                             $ErrorActionPreference = $prevEap
+                            [System.IO.File]::WriteAllText($forgeProps, $forgePropsBackup)
                             if ($expandedToml.Count -gt 0) {
                                 Restore-MetadataVersion -BackupFiles $expandedToml
                             }
