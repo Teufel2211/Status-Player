@@ -5,10 +5,8 @@ import { requireSession } from "@/lib/auth"
 
 export const dynamic = "force-dynamic"
 
-export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const session = requireSession(request)
   if (!session) return unauthorized()
 

@@ -15,7 +15,7 @@ const PlayerSyncSchema = z.object({
   // dass ein gueltiger Status den kompletten Push-Zyklus mit 400 abbricht.
   status: z.string().max(256).optional().nullable(),
   color: z.string().max(32).optional().nullable(),
-  settings: z.record(z.unknown()).optional().nullable(),
+  settings: z.record(z.string(), z.unknown()).optional().nullable(),
   avatar: z.string().max(160).optional().nullable(),
   online: z.boolean().optional(),
   status_expires_at: z.number().int().nonnegative().max(8640000000000000).optional(),
@@ -43,10 +43,8 @@ const SyncBodySchema = z.object({
 
 export const dynamic = "force-dynamic"
 
-export async function POST(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function POST(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   // Rate-Limit vor dem Argon2id-Key-Verify: ein Fluten mit beliebigen
@@ -204,10 +202,8 @@ export async function POST(
   return ok({ synced: rows.length + mutedRows.length + blockedRows.length, ...setupField })
 }
 
-export async function GET(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   // Gleiches Muster wie POST: Limit vor dem Argon2id-Key-Verify.

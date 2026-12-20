@@ -12,10 +12,8 @@ function parseId(raw: string): number | null {
 }
 
 // Bearbeiten/Löschen einer Meldung — nur das Projekt-Konto (Admin-Dashboard).
-export async function PATCH(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PATCH(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const id = parseId(params.id)
   if (id === null) return badRequest()
 
@@ -43,10 +41,8 @@ export async function PATCH(
   return ok({ resolved: parsed.data.resolved })
 }
 
-export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const id = parseId(params.id)
   if (id === null) return badRequest()
 

@@ -8,10 +8,8 @@ import { z } from "zod"
 
 export const dynamic = "force-dynamic"
 
-export async function GET(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   const authed = await authorizeData(request, "check", params.server_id)
@@ -37,10 +35,8 @@ const PresetCreateSchema = z.object({
   color: z.string().trim().min(1).max(32).regex(MC_COLOR, "Ungültige Farbe"),
 })
 
-export async function POST(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function POST(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   const session = requireSession(request)

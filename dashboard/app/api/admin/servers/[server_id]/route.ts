@@ -9,10 +9,8 @@ export const dynamic = "force-dynamic"
 
 // Server-Kill-Switch: Status Player nur fuer diesen Server deaktivieren.
 // Das Projekt-Konto darf jeden Server; ein Server-Owner nur den eigenen.
-export async function PATCH(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function PATCH(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   const session = requireSession(request)

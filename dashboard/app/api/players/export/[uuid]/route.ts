@@ -7,10 +7,8 @@ import { validatePathUuid } from "@/lib/validators"
 
 export const dynamic = "force-dynamic"
 
-export async function GET(
-  request: Request,
-  { params }: { params: { uuid: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ uuid: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.uuid)) return badRequest()
 
   const session = requireSession(request)

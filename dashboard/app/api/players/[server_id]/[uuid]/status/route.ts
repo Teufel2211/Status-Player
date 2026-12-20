@@ -10,8 +10,9 @@ export const dynamic = "force-dynamic"
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { server_id: string; uuid: string } }
+  props: { params: Promise<{ server_id: string; uuid: string }> }
 ) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id) || !validatePathUuid(params.uuid)) return badRequest()
 
   const session = requireSession(request)

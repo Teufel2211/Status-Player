@@ -15,6 +15,9 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 // Slot gained a Section parameter). Default stays the canonical sources.
 def compatDir = project.findProperty('compat_source_root') ? file(project.property('compat_source_root')) : null
 def src = { String p -> compatDir ? new File(compatDir, p) : file('../../' + p) }
+// MC 26.4 compat staging only contains patched *.java; resources must always
+// come from the canonical tree (license, lang files, Platform service entry).
+def res = { String p -> file('../../' + p) }
 
 sourceSets {
     main {
@@ -23,8 +26,8 @@ sourceSets {
             srcDirs += src('forge/src/main/java')
         }
         resources {
-            srcDirs += src('common/src/main/resources')
-            srcDirs += src('forge/src/main/resources')
+            srcDirs += res('common/src/main/resources')
+            srcDirs += res('forge/src/main/resources')
         }
     }
 }

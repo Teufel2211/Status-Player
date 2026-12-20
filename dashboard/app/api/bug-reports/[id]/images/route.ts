@@ -14,10 +14,8 @@ function parseId(raw: string): number | null {
 }
 
 // Bilder einer Meldung — nur das Projekt-Konto (signierte URLs, 5 Minuten).
-export async function GET(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const id = parseId(params.id)
   if (id === null) return badRequest()
 

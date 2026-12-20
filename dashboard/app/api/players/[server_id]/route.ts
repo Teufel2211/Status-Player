@@ -6,10 +6,8 @@ import { validatePathUuid } from "@/lib/validators"
 
 export const dynamic = "force-dynamic"
 
-export async function GET(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   const auth = await authorizeData(request, "check", params.server_id)

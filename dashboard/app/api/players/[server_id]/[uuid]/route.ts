@@ -9,8 +9,9 @@ export const dynamic = "force-dynamic"
 
 export async function GET(
   request: Request,
-  { params }: { params: { server_id: string; uuid: string } }
+  props: { params: Promise<{ server_id: string; uuid: string }> }
 ) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id) || !validatePathUuid(params.uuid)) return badRequest()
 
   const auth = await authorizeData(request, "check", params.server_id)
@@ -60,8 +61,9 @@ export async function GET(
 
 export async function PUT(
   request: Request,
-  { params }: { params: { server_id: string; uuid: string } }
+  props: { params: Promise<{ server_id: string; uuid: string }> }
 ) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id) || !validatePathUuid(params.uuid)) return badRequest()
 
   const session = requireSession(request)
@@ -114,8 +116,9 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { server_id: string; uuid: string } }
+  props: { params: Promise<{ server_id: string; uuid: string }> }
 ) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id) || !validatePathUuid(params.uuid)) return badRequest()
 
   const session = requireSession(request)

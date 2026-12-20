@@ -46,10 +46,8 @@ function readBuild(row: Record<string, unknown>) {
   }
 }
 
-export async function GET(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function GET(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   const authed = await authorizeData(request, "check", params.server_id)
@@ -67,10 +65,8 @@ export async function GET(
   return ok(readBuild(data))
 }
 
-export async function PUT(
-  request: Request,
-  { params }: { params: { server_id: string } }
-) {
+export async function PUT(request: Request, props: { params: Promise<{ server_id: string }> }) {
+  const params = await props.params;
   if (!validatePathUuid(params.server_id)) return badRequest()
 
   const session = requireSession(request)

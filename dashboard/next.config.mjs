@@ -1,4 +1,6 @@
-import { withSentryConfig } from "@sentry/nextjs"
+// @sentry/nextjs 11 exposes the config wrapper via the /config subpath (CJS).
+import sentryConfig from "@sentry/nextjs/config"
+const { withSentryConfig } = sentryConfig
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

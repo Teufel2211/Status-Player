@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server"
 
 const CORS_ORIGIN = process.env.CORS_ORIGIN || ""
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const response = NextResponse.next()
 
   if (CORS_ORIGIN) {

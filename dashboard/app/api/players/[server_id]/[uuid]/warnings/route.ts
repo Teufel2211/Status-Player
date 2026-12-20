@@ -30,8 +30,9 @@ function requireModerator(request: Request, serverId: string, playerUuid: string
 
 export async function GET(
   request: Request,
-  { params }: { params: { server_id: string; uuid: string } }
+  props: { params: Promise<{ server_id: string; uuid: string }> }
 ) {
+  const params = await props.params;
   const auth = requireModerator(request, params.server_id, params.uuid)
   if ("error" in auth) return auth.error
 
@@ -59,8 +60,9 @@ export async function GET(
 
 export async function POST(
   request: Request,
-  { params }: { params: { server_id: string; uuid: string } }
+  props: { params: Promise<{ server_id: string; uuid: string }> }
 ) {
+  const params = await props.params;
   const auth = requireModerator(request, params.server_id, params.uuid)
   if ("error" in auth) return auth.error
   const session = auth.session
@@ -130,8 +132,9 @@ export async function POST(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { server_id: string; uuid: string } }
+  props: { params: Promise<{ server_id: string; uuid: string }> }
 ) {
+  const params = await props.params;
   const auth = requireModerator(request, params.server_id, params.uuid)
   if ("error" in auth) return auth.error
   const session = auth.session
