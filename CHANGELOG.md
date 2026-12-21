@@ -4,18 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
-### Fixed
-
-- Dashboard dependencies updated to clear known security advisories: Next.js 16.5.3, Sentry 11.28.0, Zod 4.6.7 and a patched `postcss-selector-parser`. `npm audit` now reports zero vulnerabilities. Route handlers were migrated to Next.js 16 async parameters and `middleware.ts` became `proxy.ts`.
-- Forge 26.4 builds again include the shared resources (license, language files and the Platform service entry) that were missing when the build used the patched source staging tree.
-
-### Changed
-
-- Dashboard Sentry configuration keeps the previous restrictive data-collection defaults after the Sentry 11 upgrade, including redaction of the mod's API-key, sync-code and attest headers from error reports and spans.
-
 ## 1.4.3 - 2026-12-19
 
-Minecraft 26.4 support plus dashboard and `/bug` stability fixes.
+Minecraft 26.4 support plus dashboard, security and `/bug` stability fixes.
 
 ### Added
 
@@ -25,6 +16,12 @@ Minecraft 26.4 support plus dashboard and `/bug` stability fixes.
 ### Changed
 
 - `/bug` and `/bugbild` now also work when Status Player is switched off on the server or refuses to start (tampered or unknown build) - a broken or disabled mod is exactly when a report is needed. The dashboard accepts bug reports from disabled servers again; the rate limits (per server and per player) still apply.
+- Dashboard Sentry configuration keeps the previous restrictive data-collection defaults after the Sentry 11 upgrade, including redaction of the mod's API-key, sync-code and attest headers from error reports and spans.
+
+### Fixed
+
+- Dashboard dependencies updated to clear known security advisories: Next.js 16.5.3, Sentry 11.28.0, Zod 4.6.7 and a patched `postcss-selector-parser`. `npm audit` now reports zero vulnerabilities. Route handlers were migrated to Next.js 16 async parameters and `middleware.ts` became `proxy.ts`.
+- Forge 26.4 builds again include the shared resources (license, language files and the Platform service entry) that were missing when the build used the patched source staging tree.
 
 ### Improved
 
